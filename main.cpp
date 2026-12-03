@@ -31,18 +31,34 @@ void vector_reverse() {
     (void)rev;
 }
 
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
+void count_multiples() {
+    int count = 0;
+    for (int i = 1; i <= 100; ++i) {
+        if (i % 7 == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int vivid_meadow();
-extern "C" void amber_beacon();
-extern "C" void ivory_vale();
-extern "C" void lucid_beacon();
+extern "C" void silver_ripple();
+extern "C" void calm_harbor();
+extern "C" void frost_summit();
 
 int main() {
     collect_triples();
     text_length();
     small_factorial();
     vector_reverse();
-    amber_beacon();
-    ivory_vale();
-    lucid_beacon();
+    cube_value();
+    count_multiples();
+    silver_ripple();
+    calm_harbor();
+    frost_summit();
     return vivid_meadow();
 }
