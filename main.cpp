@@ -15,14 +15,34 @@ void text_length() {
     (void)n;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int vivid_meadow();
-extern "C" void verdant_haven();
-extern "C" void lunar_marble();
+extern "C" void amber_beacon();
+extern "C" void ivory_vale();
+extern "C" void lucid_beacon();
 
 int main() {
     collect_triples();
     text_length();
-    verdant_haven();
-    lunar_marble();
+    small_factorial();
+    vector_reverse();
+    amber_beacon();
+    ivory_vale();
+    lucid_beacon();
     return vivid_meadow();
 }
