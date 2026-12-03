@@ -15,12 +15,6 @@ void text_length() {
     (void)n;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -46,19 +40,20 @@ void count_multiples() {
 }
 
 extern "C" int vivid_meadow();
-extern "C" void silver_ripple();
-extern "C" void calm_harbor();
-extern "C" void frost_summit();
+extern "C" void golden_delta();
+extern "C" void verdant_meadow();
+extern "C" void amber_boulder();
+extern "C" void placid_prism();
 
 int main() {
     collect_triples();
     text_length();
-    small_factorial();
     vector_reverse();
     cube_value();
     count_multiples();
-    silver_ripple();
-    calm_harbor();
-    frost_summit();
+    golden_delta();
+    verdant_meadow();
+    amber_boulder();
+    placid_prism();
     return vivid_meadow();
 }
