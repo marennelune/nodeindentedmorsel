@@ -39,6 +39,21 @@ void count_multiples() {
     (void)count;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void divisor_count() {
+    int n = 36;
+    int count = 0;
+    for (int d = 1; d <= n; ++d) {
+        if (n % d == 0) count += 1;
+    }
+    (void)count;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void golden_delta();
 extern "C" void verdant_meadow();
@@ -51,9 +66,12 @@ int main() {
     vector_reverse();
     cube_value();
     count_multiples();
+    small_factorial();
+    divisor_count();
     golden_delta();
     verdant_meadow();
     amber_boulder();
     placid_prism();
+    return vivid_meadow();
     return vivid_meadow();
 }
