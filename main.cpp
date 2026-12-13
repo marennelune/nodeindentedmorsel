@@ -15,12 +15,6 @@ void text_length() {
     (void)n;
 }
 
-void cube_value() {
-    int x = 7;
-    int cube = x * x * x;
-    (void)cube;
-}
-
 void count_multiples() {
     int count = 0;
     for (int i = 1; i <= 100; ++i) {
@@ -39,23 +33,17 @@ void divisor_count() {
 }
 
 extern "C" int vivid_meadow();
-extern "C" void golden_delta();
-extern "C" void verdant_meadow();
-extern "C" void amber_boulder();
-extern "C" void placid_prism();
+extern "C" void frost_spruce();
+extern "C" void serene_fjord();
+extern "C" void swift_harbor();
 
 int main() {
     collect_triples();
     text_length();
-    cube_value();
     count_multiples();
     divisor_count();
-    golden_delta();
-    verdant_meadow();
-    amber_boulder();
-    placid_prism();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
+    frost_spruce();
+    serene_fjord();
+    swift_harbor();
     return vivid_meadow();
 }
