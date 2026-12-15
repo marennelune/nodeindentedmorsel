@@ -26,12 +26,6 @@ void divisor_count() {
     (void)count;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 void text_length() {
     std::string text = "cascade";
     std::size_t n = text.size();
@@ -46,10 +40,10 @@ int main() {
     collect_triples();
     count_multiples();
     divisor_count();
-    small_factorial();
     text_length();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
 }
