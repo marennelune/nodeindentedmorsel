@@ -32,6 +32,22 @@ void text_length() {
     (void)n;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -41,8 +57,11 @@ int main() {
     count_multiples();
     divisor_count();
     text_length();
+    small_factorial();
+    vector_reverse();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
