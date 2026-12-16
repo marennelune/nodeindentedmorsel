@@ -48,6 +48,21 @@ void vector_reverse() {
     (void)rev;
 }
 
+void cube_value() {
+    int x = 7;
+    int cube = x * x * x;
+    (void)cube;
+}
+
+void gcd_triple() {
+    int a = 24, b = 36, c = 60;
+    int g = a;
+    for (int d = g; d >= 1; --d) {
+        if (a % d == 0 && b % d == 0 && c % d == 0) { g = d; break; }
+    }
+    (void)g;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -59,8 +74,11 @@ int main() {
     text_length();
     small_factorial();
     vector_reverse();
+    cube_value();
+    gcd_triple();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
