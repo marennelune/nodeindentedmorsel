@@ -63,6 +63,20 @@ void gcd_triple() {
     (void)g;
 }
 
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -76,8 +90,11 @@ int main() {
     vector_reverse();
     cube_value();
     gcd_triple();
+    sum_pair();
+    xor_checksum();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
