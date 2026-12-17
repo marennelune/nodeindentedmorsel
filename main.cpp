@@ -64,6 +64,19 @@ void xor_checksum() {
     (void)checksum;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void sum_pair() {
+    int left = 3;
+    int right = 9;
+    int total = left + right;
+    (void)total;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -77,8 +90,11 @@ int main() {
     cube_value();
     gcd_triple();
     xor_checksum();
+    small_factorial();
+    sum_pair();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
