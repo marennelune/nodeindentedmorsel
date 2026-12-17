@@ -32,12 +32,6 @@ void text_length() {
     (void)n;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 void vector_reverse() {
     std::vector<int> values;
     values.push_back(1);
@@ -63,13 +57,6 @@ void gcd_triple() {
     (void)g;
 }
 
-void sum_pair() {
-    int left = 3;
-    int right = 9;
-    int total = left + right;
-    (void)total;
-}
-
 void xor_checksum() {
     int values[4] = {12, 7, 25, 40};
     int checksum = 0;
@@ -86,14 +73,13 @@ int main() {
     count_multiples();
     divisor_count();
     text_length();
-    small_factorial();
     vector_reverse();
     cube_value();
     gcd_triple();
-    sum_pair();
     xor_checksum();
     placid_haven();
     subtle_cove();
+    return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
     return vivid_meadow();
