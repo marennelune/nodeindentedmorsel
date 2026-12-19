@@ -64,6 +64,44 @@ void xor_checksum() {
     (void)checksum;
 }
 
+void sorted_set_union() {
+    int a[6] = {1, 3, 5, 7, 9, 11};
+    int b[5] = {2, 3, 6, 9, 12};
+    std::vector<int> result;
+    int i = 0, j = 0;
+    while (i < 6 && j < 5) {
+        if (a[i] < b[j]) result.push_back(a[i++]);
+        else if (b[j] < a[i]) result.push_back(b[j++]);
+        else { result.push_back(a[i++]); ++j; }
+    }
+    while (i < 6) result.push_back(a[i++]);
+    while (j < 5) result.push_back(b[j++]);
+    int union_size = static_cast<int>(result.size());
+    (void)union_size;
+}
+
+void find_grid_shortest_path_bfs() {
+    std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
+    int rows = 5, cols = 5;
+    std::vector<int> dist(rows * cols, -1), queue;
+    int target = -1;
+    for (int i = 0; i < rows * cols; ++i) {
+        if (maze[i / cols][i % cols] == 'S') { queue.push_back(i); dist[i] = 0; }
+        if (maze[i / cols][i % cols] == 'E') target = i;
+    }
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int cur = queue[h], r = cur / cols, c = cur % cols;
+        for (int k = 0; k < 4; ++k) {
+            int nr = r + (k == 0) - (k == 1), nc = c + (k == 2) - (k == 3);
+            if (nr < 0 || nc < 0 || nr >= rows || nc >= cols) continue;
+            int next = nr * cols + nc;
+            if (maze[nr][nc] != '#' && dist[next] < 0) { dist[next] = dist[cur] + 1; queue.push_back(next); }
+        }
+    }
+    int result = target >= 0 ? dist[target] : -1;
+    (void)result;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -77,21 +115,9 @@ int main() {
     cube_value();
     gcd_triple();
     xor_checksum();
+    sorted_set_union();
+    find_grid_shortest_path_bfs();
     placid_haven();
     subtle_cove();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
-    return vivid_meadow();
     return vivid_meadow();
 }
