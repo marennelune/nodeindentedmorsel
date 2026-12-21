@@ -151,6 +151,25 @@ void generate_isbn10_check_character() {
     (void)result;
 }
 
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
+void measure_hamming_distance() {
+    unsigned int left = 0xF0F0AAAAu;
+    unsigned int right = 0x0FF05555u;
+    unsigned int diff = left ^ right;
+    int distance = 0;
+    while (diff != 0u) {
+        diff &= diff - 1u;
+        ++distance;
+    }
+    int result = distance;
+    (void)result;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -170,6 +189,8 @@ int main() {
     longest_common_prefix_list();
     count_upper_lower_letters();
     generate_isbn10_check_character();
+    small_factorial();
+    measure_hamming_distance();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
