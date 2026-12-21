@@ -102,6 +102,29 @@ void find_grid_shortest_path_bfs() {
     (void)result;
 }
 
+void apply_exponential_smoothing() {
+    double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
+    double alpha = 0.3;
+    double level = observations[0];
+    for (int i = 1; i < 7; ++i) {
+        level = alpha * observations[i] + (1.0 - alpha) * level;
+    }
+    double forecast_next = level;
+    (void)forecast_next;
+}
+
+void longest_common_prefix_list() {
+    std::vector<std::string> words = {"flower", "flow", "flight", "florida"};
+    std::string prefix = words.empty() ? "" : words[0];
+    for (std::size_t w = 1; w < words.size(); ++w) {
+        std::size_t k = 0;
+        while (k < prefix.size() && k < words[w].size() && prefix[k] == words[w][k]) ++k;
+        prefix.resize(k);
+        if (prefix.empty()) break;
+    }
+    (void)prefix;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -117,6 +140,8 @@ int main() {
     xor_checksum();
     sorted_set_union();
     find_grid_shortest_path_bfs();
+    apply_exponential_smoothing();
+    longest_common_prefix_list();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
