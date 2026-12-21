@@ -125,6 +125,32 @@ void longest_common_prefix_list() {
     (void)prefix;
 }
 
+void count_upper_lower_letters() {
+    std::vector<std::string> lines = {"CamelCase", "lower", "UPPER", "Mixed 123"};
+    int upper = 0, lower = 0;
+    for (const auto& line : lines) {
+        for (unsigned char c : line) {
+            if (c >= 'A' && c <= 'Z') ++upper;
+            else if (c >= 'a' && c <= 'z') ++lower;
+        }
+    }
+    int ratio_percent = (upper + lower) > 0 ? upper * 100 / (upper + lower) : 0;
+    (void)ratio_percent;
+}
+
+void generate_isbn10_check_character() {
+    std::string first_nine = "030640615";
+    int weighted = 0;
+    for (std::size_t i = 0; i < first_nine.size(); ++i) {
+        weighted += (first_nine[i] - '0') * static_cast<int>(10 - i);
+    }
+    int check = (11 - weighted % 11) % 11;
+    char symbol = check == 10 ? 'X' : static_cast<char>('0' + check);
+    std::string isbn = first_nine + symbol;
+    int result = check * 100 + static_cast<int>(isbn.size());
+    (void)result;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -142,6 +168,8 @@ int main() {
     find_grid_shortest_path_bfs();
     apply_exponential_smoothing();
     longest_common_prefix_list();
+    count_upper_lower_letters();
+    generate_isbn10_check_character();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
