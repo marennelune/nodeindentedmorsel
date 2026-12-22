@@ -64,22 +64,6 @@ void xor_checksum() {
     (void)checksum;
 }
 
-void sorted_set_union() {
-    int a[6] = {1, 3, 5, 7, 9, 11};
-    int b[5] = {2, 3, 6, 9, 12};
-    std::vector<int> result;
-    int i = 0, j = 0;
-    while (i < 6 && j < 5) {
-        if (a[i] < b[j]) result.push_back(a[i++]);
-        else if (b[j] < a[i]) result.push_back(b[j++]);
-        else { result.push_back(a[i++]); ++j; }
-    }
-    while (i < 6) result.push_back(a[i++]);
-    while (j < 5) result.push_back(b[j++]);
-    int union_size = static_cast<int>(result.size());
-    (void)union_size;
-}
-
 void find_grid_shortest_path_bfs() {
     std::vector<std::string> maze = {"S.#..", "..#..", ".##.#", "....#", ".###E"};
     int rows = 5, cols = 5;
@@ -151,12 +135,6 @@ void generate_isbn10_check_character() {
     (void)result;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 void measure_hamming_distance() {
     unsigned int left = 0xF0F0AAAAu;
     unsigned int right = 0x0FF05555u;
@@ -218,13 +196,11 @@ int main() {
     cube_value();
     gcd_triple();
     xor_checksum();
-    sorted_set_union();
     find_grid_shortest_path_bfs();
     apply_exponential_smoothing();
     longest_common_prefix_list();
     count_upper_lower_letters();
     generate_isbn10_check_character();
-    small_factorial();
     measure_hamming_distance();
     compute_max_row_sum_norm();
     bead_sort_gravity();
