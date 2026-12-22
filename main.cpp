@@ -170,6 +170,41 @@ void measure_hamming_distance() {
     (void)result;
 }
 
+void compute_max_row_sum_norm() {
+    std::vector<std::vector<int>> m = {{1, -2, 3}, {4, 5, -6}, {-7, 0, 2}};
+    int infinity_norm = 0, one_norm = 0;
+    for (const auto& row : m) {
+        int s = 0;
+        for (int v : row) s += v < 0 ? -v : v;
+        if (s > infinity_norm) infinity_norm = s;
+    }
+    for (std::size_t c = 0; c < m[0].size(); ++c) {
+        int s = 0;
+        for (const auto& row : m) s += row[c] < 0 ? -row[c] : row[c];
+        if (s > one_norm) one_norm = s;
+    }
+    int result = infinity_norm * 100 + one_norm;
+    (void)result;
+}
+
+void bead_sort_gravity() {
+    std::vector<int> beads = {3, 1, 4, 2, 5, 2};
+    int max_level = 0;
+    for (int b : beads) if (b > max_level) max_level = b;
+    std::vector<int> level_count(static_cast<std::size_t>(max_level + 1), 0);
+    for (int b : beads)
+        for (int level = 1; level <= b; ++level) ++level_count[static_cast<std::size_t>(level)];
+    std::vector<int> settled(beads.size(), 0);
+    for (std::size_t level = 1; level < level_count.size(); ++level) {
+        int falling = level_count[level];
+        for (std::size_t row = beads.size() - static_cast<std::size_t>(falling); row < beads.size(); ++row) ++settled[row];
+    }
+    int total_beads = 0;
+    for (int s : settled) total_beads += s;
+    (void)total_beads;
+    (void)settled.front();
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -191,6 +226,8 @@ int main() {
     generate_isbn10_check_character();
     small_factorial();
     measure_hamming_distance();
+    compute_max_row_sum_norm();
+    bead_sort_gravity();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
