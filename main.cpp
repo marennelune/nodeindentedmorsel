@@ -205,6 +205,36 @@ void small_factorial() {
     (void)result;
 }
 
+void convolve_image_with_kernel() {
+    int img[5][5] = {{2, 3, 1, 0, 4}, {1, 5, 2, 3, 1}, {0, 2, 7, 1, 2}, {3, 1, 0, 6, 2}, {1, 4, 2, 1, 3}};
+    int kernel[3][3] = {{1, 0, -1}, {2, 0, -2}, {1, 0, -1}};
+    int positive = 0, negative = 0;
+    for (int r = 0; r + 2 < 5; ++r)
+        for (int c = 0; c + 2 < 5; ++c) {
+            int acc = 0;
+            for (int kr = 0; kr < 3; ++kr) for (int kc = 0; kc < 3; ++kc) acc += img[r + kr][c + kc] * kernel[kr][kc];
+            if (acc >= 0) positive += acc; else negative -= acc;
+        }
+    int result = positive * 100 + negative;
+    (void)result;
+}
+
+void count_taxicab_circle_points() {
+    int radius = 5;
+    int count = 0;
+    for (int x = -radius; x <= radius; ++x) {
+        for (int y = -radius; y <= radius; ++y) {
+            int ax = x < 0 ? -x : x;
+            int ay = y < 0 ? -y : y;
+            if (ax + ay == radius) {
+                ++count;
+            }
+        }
+    }
+    int result = count;
+    (void)result;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -228,6 +258,8 @@ int main() {
     bead_sort_gravity();
     sorted_set_union();
     small_factorial();
+    convolve_image_with_kernel();
+    count_taxicab_circle_points();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
