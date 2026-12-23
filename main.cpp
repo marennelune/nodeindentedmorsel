@@ -235,6 +235,40 @@ void count_taxicab_circle_points() {
     (void)result;
 }
 
+void mix_murmur_finalizer() {
+    unsigned int h = 0x9747B28Cu;
+    h ^= h >> 16;
+    h *= 0x85EBCA6Bu;
+    h ^= h >> 13;
+    h *= 0xC2B2AE35u;
+    h ^= h >> 16;
+    int set_bits = 0;
+    for (unsigned int v = h; v != 0u; v &= v - 1u) {
+        ++set_bits;
+    }
+    unsigned int result = h;
+    (void)set_bits;
+    (void)result;
+}
+
+void simplify_unix_path() {
+    std::string path = "/home//user/./docs/../pics/";
+    std::vector<std::string> dirs;
+    std::string part;
+    path += '/';
+    for (char ch : path) {
+        if (ch != '/') { part += ch; continue; }
+        if (part == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!part.empty() && part != ".") dirs.push_back(part);
+        part.clear();
+    }
+    std::string canonical;
+    for (const std::string& d : dirs) canonical += "/" + d;
+    if (canonical.empty()) canonical = "/";
+    int result = static_cast<int>(canonical.size() + dirs.size());
+    (void)result;
+}
+
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -260,6 +294,8 @@ int main() {
     small_factorial();
     convolve_image_with_kernel();
     count_taxicab_circle_points();
+    mix_murmur_finalizer();
+    simplify_unix_path();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
