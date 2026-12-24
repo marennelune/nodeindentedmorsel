@@ -281,12 +281,6 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
-void small_factorial() {
-    int result = 1;
-    for (int i = 1; i <= 6; ++i) result *= i;
-    (void)result;
-}
-
 extern "C" int vivid_meadow();
 extern "C" void placid_haven();
 extern "C" void subtle_cove();
@@ -314,7 +308,6 @@ int main() {
     simplify_unix_path();
     simulate_bounded_turing_increment();
     locate_lowest_set_bit();
-    small_factorial();
     placid_haven();
     subtle_cove();
     return vivid_meadow();
