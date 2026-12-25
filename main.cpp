@@ -281,22 +281,6 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
-void sorted_set_union() {
-    int a[6] = {1, 3, 5, 7, 9, 11};
-    int b[5] = {2, 3, 6, 9, 12};
-    std::vector<int> result;
-    int i = 0, j = 0;
-    while (i < 6 && j < 5) {
-        if (a[i] < b[j]) result.push_back(a[i++]);
-        else if (b[j] < a[i]) result.push_back(b[j++]);
-        else { result.push_back(a[i++]); ++j; }
-    }
-    while (i < 6) result.push_back(a[i++]);
-    while (j < 5) result.push_back(b[j++]);
-    int union_size = static_cast<int>(result.size());
-    (void)union_size;
-}
-
 void small_factorial() {
     int result = 1;
     for (int i = 1; i <= 6; ++i) result *= i;
@@ -330,7 +314,6 @@ int main() {
     simplify_unix_path();
     simulate_bounded_turing_increment();
     locate_lowest_set_bit();
-    sorted_set_union();
     small_factorial();
     placid_haven();
     subtle_cove();
